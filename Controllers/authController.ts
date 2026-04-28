@@ -138,6 +138,28 @@ export const refresh = (req: Request, res: Response): void => {
   );
 };
 
+export const getMe = async (req: Request, res: Response): Promise<Response> => {
+
+  const userId = req.user?.id  // ✅ used in category controller
+
+  if (!userId) {
+    return res.status(401).json({ message: 'Unauthorized: No user in request' });
+  }
+
+  try {
+    const user = await User.findById(userId, { password: 0 });
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    return res.status(200).json(user);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
 export const logout = (req: Request, res: Response): Response => {
   const cookies = req.cookies;
 
