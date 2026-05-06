@@ -51,7 +51,6 @@ export const register = async (
   try {
     const duplicatedEmail = await User.findOne({ email });
     if (duplicatedEmail) {
-      // ✅ Bug fix: .json() manquait dans le code original
       return res.status(409).json({ message: 'Email already in use' });
     }
 
@@ -96,7 +95,7 @@ export const login = async (
 
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
-      secure:   process.env.NODE_ENV === 'production', // ✅ Bug fix: process.env.NODE_ENV (pas process.env)
+      secure:   process.env.NODE_ENV === 'production', 
       maxAge:   7 * 24 * 60 * 60 * 1000,
     });
 
