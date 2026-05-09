@@ -6,6 +6,8 @@ import authRoutes from "./routes/authRoutes";
 import  transaction from "./routes/transRoute";
 import goalRoutes from "./routes/goalRoutes";
 import editRoutes from "./routes/editRoutes";
+import path from "path";
+
 dotenv.config();
 
 const app = express();
@@ -30,7 +32,8 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/auth", authRoutes);
 app.use("/transactions", transaction);
 app.use("/goal", goalRoutes);
-app.use("/profile", editRoutes)
+app.use("/profile", editRoutes);
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 mongoose.connection.once("open", () => {
   console.log("Connected to database");
   app.listen(PORT, () => {
